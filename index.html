@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCITY. Just Move. — Athletic Gear</title>
+<meta name="description" content="VELOCITY delivers innovative footwear, apparel and equipment for every athlete.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-top">
+    <div class="container header-top__inner">
+      <a href="product.html" class="header-top__link">Find a Store</a>
+      <span aria-hidden="true">|</span>
+      <a href="cart.html" class="header-top__link">Help</a>
+      <span aria-hidden="true">|</span>
+      <a href="cart.html" class="header-top__link header-top__link--strong">Join Us</a>
+      <a href="cart.html" class="header-top__link header-top__link--strong">Sign In</a>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container header-main__inner">
+      <a class="brand" href="index.html" aria-label="VELOCITY home">
+        <svg viewBox="0 0 48 18" width="52" height="20" role="img" aria-label="VELOCITY swoosh mark">
+          <path d="M46 1 12 15.5c-3 1.3-5.6 1.9-7.6 1.9-2.3 0-4-.9-4.7-2.5-.5-1.2-.3-2.8.6-4.6.9-1.7 2.3-3.5 4-5.2-.5.9-3.6 6.5.4 8 1 .4 2.5.4 4.2-.2L46 1Z" fill="currentColor"/>
+        </svg>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="shop.html?cat=new">New &amp; Featured</a></li>
+          <li><a href="shop.html?cat=men">Men</a></li>
+          <li><a href="shop.html?cat=women">Women</a></li>
+          <li><a href="shop.html?cat=kids">Kids</a></li>
+          <li><a href="shop.html?cat=sale" class="nav-sale">Sale</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <form class="search-form" role="search" action="shop.html" method="get">
+          <label class="sr-only" for="siteSearch">Search products</label>
+          <input type="search" id="siteSearch" name="q" placeholder="Search">
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+        <a class="icon-btn" href="cart.html" aria-label="Favourites">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.6 1 5.5 3.2C13.9 6 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.3-9.5 9-9.5 9Z"/></svg>
+        </a>
+        <a class="icon-btn cart-btn" href="cart.html" aria-label="Bag">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu" hidden>
+  <ul>
+    <li><a href="shop.html?cat=new">New &amp; Featured</a></li>
+    <li><a href="shop.html?cat=men">Men</a></li>
+    <li><a href="shop.html?cat=women">Women</a></li>
+    <li><a href="shop.html?cat=kids">Kids</a></li>
+    <li><a href="shop.html?cat=sale">Sale</a></li>
+    <li><a href="cart.html">Bag</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <!-- Hero carousel -->
+  <section class="hero" aria-label="Featured campaigns">
+    <div class="hero__track" id="heroTrack">
+      <article class="hero__slide hero__slide--dark">
+        <div class="hero__art hero__art--volt" aria-hidden="true"></div>
+        <div class="container hero__content">
+          <p class="eyebrow">Never Miss a Day</p>
+          <h1 class="hero__title">RUN THROUGH<br>ANY WEATHER</h1>
+          <p class="hero__sub">Storm-fit layers keep runners running. Conditions change. Goals don't.</p>
+          <a class="btn btn--light" href="shop.html?cat=new">Shop Running</a>
+        </div>
+      </article>
+      <article class="hero__slide">
+        <div class="hero__art hero__art--court" aria-hidden="true"></div>
+        <div class="container hero__content">
+          <p class="eyebrow">Caitlin 1 'Purple Venom'</p>
+          <h1 class="hero__title">STEP BACK.<br>LET IT FLY.</h1>
+          <p class="hero__sub">Built for the deep ball. Signature grip, featherweight feel.</p>
+          <a class="btn btn--light" href="shop.html?cat=new">Shop Basketball</a>
+        </div>
+      </article>
+      <article class="hero__slide">
+        <div class="hero__art hero__art--grid" aria-hidden="true"></div>
+        <div class="container hero__content">
+          <p class="eyebrow">Specter Edition</p>
+          <h1 class="hero__title">MAKE YOUR<br>PRESENCE KNOWN</h1>
+          <p class="hero__sub">Reflective details. All-black everything. Train loud, look silent.</p>
+          <a class="btn btn--light" href="shop.html?cat=men">Shop Training</a>
+        </div>
+      </article>
+    </div>
+    <div class="hero__controls container">
+      <button class="hero__dot is-active" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero__dot" data-slide="1" aria-label="Slide 2"></button>
+      <button class="hero__dot" data-slide="2" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- Featured grid -->
+  <section class="section container" aria-labelledby="featuredHeading">
+    <h2 id="featuredHeading" class="section__title">Featured</h2>
+    <div class="featured-grid">
+      <a class="feature-card feature-card--tall" href="shop.html?cat=new">
+        <div class="feature-card__art feature-card__art--a" aria-hidden="true"></div>
+        <div class="feature-card__body">
+          <h3>Must-Have Gifts</h3>
+          <p>Stocking stuffers and showstoppers for every athlete on your list.</p>
+          <span class="text-link">Shop Gifts</span>
+        </div>
+      </a>
+      <a class="feature-card feature-card--tall" href="shop.html?cat=men">
+        <div class="feature-card__art feature-card__art--b" aria-hidden="true"></div>
+        <div class="feature-card__body">
+          <h3>Weather the Elements</h3>
+          <p>Water-repellent shells and thermal layers for cold-morning miles.</p>
+          <span class="text-link">Shop Outerwear</span>
+        </div>
+      </a>
+      <a class="feature-card feature-card--tall" href="shop.html?cat=women">
+        <div class="feature-card__art feature-card__art--c" aria-hidden="true"></div>
+        <div class="feature-card__body">
+          <h3>Gift the Finishing Touch</h3>
+          <p>Bags, socks and caps that complete the fit.</p>
+          <span class="text-link">Shop Accessories</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Spotlight products -->
+  <section class="section section--grey" aria-labelledby="spotlightHeading">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="spotlightHeading" class="section__title">Spotlight</h2>
+        <a class="text-link" href="shop.html">View all</a>
+      </div>
+      <p class="section__lede">Classic silhouettes and cutting-edge innovation to build your game from the ground up.</p>
+      <div class="product-grid" id="spotlightGrid"></div>
+    </div>
+  </section>
+
+  <!-- Membership band -->
+  <section class="member-band">
+    <div class="container member-band__inner">
+      <div>
+        <h2 class="member-band__title">JOIN US. MOVE WITH US.</h2>
+        <p>Free shipping for members. Early access to drops. Training plans built by coaches.</p>
+      </div>
+      <a class="btn btn--volt" href="cart.html">Become a Member</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="help.html">Find a Store</a></li>
+        <li><a href="help.html">Running Shoe Finder</a></li>
+        <li><a href="help.html">Product Advice</a></li>
+        <li><a href="help.html">Education Discounts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Help</h2>
+      <ul>
+        <li><a href="help.html">Get Help</a></li>
+        <li><a href="help.html">Order Status</a></li>
+        <li><a href="help.html">Delivery</a></li>
+        <li><a href="help.html">Returns</a></li>
+        <li><a href="help.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="help.html">About Velocity</a></li>
+        <li><a href="help.html">News</a></li>
+        <li><a href="help.html">Careers</a></li>
+        <li><a href="help.html">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-col--meta">
+      <p class="footer-region">Malaysia</p>
+      <p>© 2026 Velocity Athletic, Inc. Demo project for learning — original design and content.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
