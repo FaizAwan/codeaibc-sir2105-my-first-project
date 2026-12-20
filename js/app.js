@@ -149,7 +149,7 @@ function render(){
 
 function viewOverview(){
   const u = state.user;
-  const myStudents = u.role==='teacher' ? STUDENTS.filter(s=>s.cls===u.cls) : STUDENTS.filter(s=>s.cls===u.cls);
+  const myStudents = STUDENTS.filter(s=>s.cls===u.cls);
   const avg = myStudents.length ? Math.round(myStudents.reduce((a,s)=>a+s.progress,0)/myStudents.length) : 0;
   const done = myStudents.filter(s=>s.progress>=80).length;
   const behind = myStudents.filter(s=>s.progress<60).length;
@@ -157,7 +157,7 @@ function viewOverview(){
   const scores = state.scores || {};
   const scoreRows = Object.keys(scores).map(k=>{
     const [cls,,ch] = k.split(':');
-    return `<tr><td>Class ${cls}</td><td>Chapter ${ch}</td><td><span class="pill${pill(scores[k])}">${scores[k]}/${5}</span></td></tr>`;
+    return `<tr><td>Class ${cls}</td><td>Chapter ${ch}</td><td><span class="pill${pill(scores[k]*20)}">${scores[k]}/5</span></td></tr>`;
   }).join('');
   return `
   <div class="kpis">
@@ -230,7 +230,7 @@ function viewQuizResult(){
   return `<div class="panel" style="max-width:640px;text-align:center">
     <h3>Quiz complete</h3>
     <div class="result-score">${score}/${qs.length}</div>
-    <p style="color:var(--muted);margin:8px 0 18px">${pct>=80?'Shabash! Excellent work.':pct>=50?'Good try. Revise the chapter video and attempt again.:'Watch the chapter video once more, then try again.'}</p>
+    <p style="color:var(--muted);margin:8px 0 18px">${pct>=80?'Shabash! Excellent work.':pct>=50?'Good try. Revise the chapter video and attempt again.':'Watch the chapter video once more, then try again.'}</p>
     <p class="note" style="margin-bottom:14px">Your score is saved in this browser.</p>
     <button class="btn" data-back="1" type="button">Back to quizzes</button>
   </div>`;
