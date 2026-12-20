@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SabakShelf App — Demo School</title>
+<meta name="description" content="SabakShelf app demo: library, quizzes, students and progress for Class 3 to 7.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- Login screen (shown when no session) -->
+<div class="login" id="loginView" hidden>
+  <div class="login-card">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></span>Sabak<span>Shelf</span></a>
+    <h1 class="login-title">Welcome to the demo school</h1>
+    <p class="login-sub">Pick a role and a name. Your session is saved in this browser only.</p>
+    <form id="loginForm">
+      <label for="role">I am a</label>
+      <select id="role"><option value="teacher">Teacher</option><option value="student">Student</option></select>
+      <label for="name">Your name</label>
+      <input id="name" required placeholder="e.g. Ayesha Khan" autocomplete="name">
+      <label for="loginClass">Your class</label>
+      <select id="loginClass"></select>
+      <button class="btn" type="submit" style="width:100%">Enter the shelf</button>
+      <p class="note">Demo data lives in localStorage. Nothing is sent anywhere yet.</p>
+    </form>
+  </div>
+</div>
+
+<!-- App shell -->
+<div class="shell" id="appView" hidden>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></span>Sabak<span>Shelf</span></a>
+    <nav class="side-nav" id="sideNav" aria-label="Main navigation"></nav>
+    <button class="btn light side-logout" id="logoutBtn" type="button">Log out</button>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <h2 class="page-title" id="pageTitle">Overview</h2>
+      <div class="user-chip" id="userChip"></div>
+    </header>
+    <main class="content" id="main"></main>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
