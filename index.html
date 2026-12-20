@@ -3,212 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VELOCITY. Just Move. — Athletic Gear</title>
-<meta name="description" content="VELOCITY delivers innovative footwear, apparel and equipment for every athlete.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<title>SabakShelf — Every Chapter. One Shelf.</title>
+<meta name="description" content="SabakShelf organizes Class 3 to 7 chapters, PDFs, videos, notes and quizzes in one easy library for schools.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#14213d;--muted:#5b6b82;--brand:#0f766e;--brand2:#14b8a6;--gold:#f59e0b;--bg:#f7f5ef;--card:#ffffff;--line:#e5e0d3;--radius:20px}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.5px}
+  .logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:20px}
+  .logo span{color:var(--brand)}
+  .links{display:flex;gap:26px;font-weight:600;color:var(--muted);font-size:15px}
+  .links a:hover{color:var(--brand)}
+  .btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:#0b5f59}
+  .btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;background:#ccfbf1;color:#115e59;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:54px;line-height:1.05;letter-spacing:-1.5px;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .lead{font-size:19px;color:var(--muted);max-width:540px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .ticks{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:600}
+  .ticks b{color:var(--brand)}
+  .app{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 70px rgba(20,33,61,.14);overflow:hidden}
+  .app-top{background:var(--ink);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+  .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#33415c;display:block}
+  .app-body{padding:20px}
+  .crumb{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:6px}
+  .app h3{font-size:20px;margin-bottom:14px}
+  .chapter{display:flex;gap:14px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fff}
+  .chapter:hover{border-color:var(--brand2)}
+  .num{width:42px;height:42px;border-radius:12px;background:#f0fdfa;color:var(--brand);display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+  .chapter b{display:block;font-size:15px}.chapter small{color:var(--muted)}
+  .tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .tag{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fef3c7;color:#92400e}
+  .tag.v{background:#dbeafe;color:#1e40af}.tag.q{background:#ede9fe;color:#5b21b6}
+  .progress{height:8px;background:#eef2f7;border-radius:999px;overflow:hidden;margin-top:16px}
+  .progress i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  section{padding:64px 0}
+  .section-head{max-width:700px;margin:0 auto 36px;text-align:center}
+  .section-head h2{font-size:38px;letter-spacing:-1px;line-height:1.15;margin-bottom:12px}
+  .section-head p{color:var(--muted);font-size:17px}
+  .classes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .class-btn{padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font-size:15px}
+  .class-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,33,61,.10)}
+  .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#f0fdfa;margin-bottom:14px}
+  .card h3{font-size:18px;margin-bottom:6px}.card p{color:var(--muted);font-size:15px}
+  .meta{margin-top:14px;font-size:13px;font-weight:800;color:var(--brand)}
+  .dark{background:var(--ink);color:#fff}
+  .dark .section-head p{color:#aeb9cc}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:#1b2a4a;border:1px solid #2b3c61;border-radius:var(--radius);padding:24px}
+  .step b{font-size:34px;color:var(--gold);display:block;margin-bottom:10px}
+  .step p{color:#aeb9cc;font-size:15px}
+  .price{font-size:42px;font-weight:900;letter-spacing:-1px}
+  .price small{font-size:15px;color:var(--muted);font-weight:700}
+  .card ul{list-style:none;margin:18px 0;color:var(--muted);font-size:15px}
+  .card li{padding:6px 0}.card li::before{content:"✓ ";color:var(--brand);font-weight:900}
+  .featured{border:2px solid var(--brand);position:relative}
+  .badge{position:absolute;top:-14px;left:24px;background:var(--gold);color:#451a03;font-size:12px;font-weight:900;padding:5px 12px;border-radius:999px}
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer}
+  details p{color:var(--muted);margin-top:8px}
+  .cta{background:linear-gradient(135deg,var(--brand),#115e59);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .cta h2{font-size:34px;line-height:1.15;margin-bottom:10px}
+  .cta p{color:#ccfbf1}
+  form{background:#fff;border-radius:20px;padding:22px;color:var(--ink)}
+  label{font-size:13px;font-weight:800;display:block;margin-bottom:5px}
+  input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:13px;font:inherit}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{padding:38px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media(max-width:900px){.hero,.cta{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}}
+  @media(max-width:560px){.grid,.steps{grid-template-columns:1fr}h1{font-size:34px}.cta{padding:28px}.tags{display:none}}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header" id="siteHeader">
-  <div class="header-top">
-    <div class="container header-top__inner">
-      <a href="product.html" class="header-top__link">Find a Store</a>
-      <span aria-hidden="true">|</span>
-      <a href="cart.html" class="header-top__link">Help</a>
-      <span aria-hidden="true">|</span>
-      <a href="cart.html" class="header-top__link header-top__link--strong">Join Us</a>
-      <a href="cart.html" class="header-top__link header-top__link--strong">Sign In</a>
-    </div>
-  </div>
-  <div class="header-main">
-    <div class="container header-main__inner">
-      <a class="brand" href="index.html" aria-label="VELOCITY home">
-        <svg viewBox="0 0 48 18" width="52" height="20" role="img" aria-label="VELOCITY swoosh mark">
-          <path d="M46 1 12 15.5c-3 1.3-5.6 1.9-7.6 1.9-2.3 0-4-.9-4.7-2.5-.5-1.2-.3-2.8.6-4.6.9-1.7 2.3-3.5 4-5.2-.5.9-3.6 6.5.4 8 1 .4 2.5.4 4.2-.2L46 1Z" fill="currentColor"/>
-        </svg>
-      </a>
-      <nav class="main-nav" aria-label="Primary">
-        <ul>
-          <li><a href="shop.html?cat=new">New &amp; Featured</a></li>
-          <li><a href="shop.html?cat=men">Men</a></li>
-          <li><a href="shop.html?cat=women">Women</a></li>
-          <li><a href="shop.html?cat=kids">Kids</a></li>
-          <li><a href="shop.html?cat=sale" class="nav-sale">Sale</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <form class="search-form" role="search" action="shop.html" method="get">
-          <label class="sr-only" for="siteSearch">Search products</label>
-          <input type="search" id="siteSearch" name="q" placeholder="Search">
-          <button type="submit" aria-label="Search">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </button>
-        </form>
-        <a class="icon-btn" href="cart.html" aria-label="Favourites">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.6 1 5.5 3.2C13.9 6 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.3-9.5 9-9.5 9Z"/></svg>
-        </a>
-        <a class="icon-btn cart-btn" href="cart.html" aria-label="Bag">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          <span class="cart-count" id="cartCount" hidden>0</span>
-        </a>
-        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">▦</span>Sabak<span>Shelf</span></a>
+    <nav class="links">
+      <a href="#library">Library</a><a href="#features">Features</a>
+      <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#demo">Book a free demo</a>
   </div>
 </header>
 
-<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-<nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu" hidden>
-  <ul>
-    <li><a href="shop.html?cat=new">New &amp; Featured</a></li>
-    <li><a href="shop.html?cat=men">Men</a></li>
-    <li><a href="shop.html?cat=women">Women</a></li>
-    <li><a href="shop.html?cat=kids">Kids</a></li>
-    <li><a href="shop.html?cat=sale">Sale</a></li>
-    <li><a href="cart.html">Bag</a></li>
-  </ul>
-</nav>
-
-<main id="main">
-  <!-- Hero carousel -->
-  <section class="hero" aria-label="Featured campaigns">
-    <div class="hero__track" id="heroTrack">
-      <article class="hero__slide hero__slide--dark">
-        <div class="hero__art hero__art--volt" aria-hidden="true"></div>
-        <div class="container hero__content">
-          <p class="eyebrow">Never Miss a Day</p>
-          <h1 class="hero__title">RUN THROUGH<br>ANY WEATHER</h1>
-          <p class="hero__sub">Storm-fit layers keep runners running. Conditions change. Goals don't.</p>
-          <a class="btn btn--light" href="shop.html?cat=new">Shop Running</a>
-        </div>
-      </article>
-      <article class="hero__slide">
-        <div class="hero__art hero__art--court" aria-hidden="true"></div>
-        <div class="container hero__content">
-          <p class="eyebrow">Caitlin 1 'Purple Venom'</p>
-          <h1 class="hero__title">STEP BACK.<br>LET IT FLY.</h1>
-          <p class="hero__sub">Built for the deep ball. Signature grip, featherweight feel.</p>
-          <a class="btn btn--light" href="shop.html?cat=new">Shop Basketball</a>
-        </div>
-      </article>
-      <article class="hero__slide">
-        <div class="hero__art hero__art--grid" aria-hidden="true"></div>
-        <div class="container hero__content">
-          <p class="eyebrow">Specter Edition</p>
-          <h1 class="hero__title">MAKE YOUR<br>PRESENCE KNOWN</h1>
-          <p class="hero__sub">Reflective details. All-black everything. Train loud, look silent.</p>
-          <a class="btn btn--light" href="shop.html?cat=men">Shop Training</a>
-        </div>
-      </article>
-    </div>
-    <div class="hero__controls container">
-      <button class="hero__dot is-active" data-slide="0" aria-label="Slide 1"></button>
-      <button class="hero__dot" data-slide="1" aria-label="Slide 2"></button>
-      <button class="hero__dot" data-slide="2" aria-label="Slide 3"></button>
-    </div>
-  </section>
-
-  <!-- Featured grid -->
-  <section class="section container" aria-labelledby="featuredHeading">
-    <h2 id="featuredHeading" class="section__title">Featured</h2>
-    <div class="featured-grid">
-      <a class="feature-card feature-card--tall" href="shop.html?cat=new">
-        <div class="feature-card__art feature-card__art--a" aria-hidden="true"></div>
-        <div class="feature-card__body">
-          <h3>Must-Have Gifts</h3>
-          <p>Stocking stuffers and showstoppers for every athlete on your list.</p>
-          <span class="text-link">Shop Gifts</span>
-        </div>
-      </a>
-      <a class="feature-card feature-card--tall" href="shop.html?cat=men">
-        <div class="feature-card__art feature-card__art--b" aria-hidden="true"></div>
-        <div class="feature-card__body">
-          <h3>Weather the Elements</h3>
-          <p>Water-repellent shells and thermal layers for cold-morning miles.</p>
-          <span class="text-link">Shop Outerwear</span>
-        </div>
-      </a>
-      <a class="feature-card feature-card--tall" href="shop.html?cat=women">
-        <div class="feature-card__art feature-card__art--c" aria-hidden="true"></div>
-        <div class="feature-card__body">
-          <h3>Gift the Finishing Touch</h3>
-          <p>Bags, socks and caps that complete the fit.</p>
-          <span class="text-link">Shop Accessories</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Spotlight products -->
-  <section class="section section--grey" aria-labelledby="spotlightHeading">
-    <div class="container">
-      <div class="section__head">
-        <h2 id="spotlightHeading" class="section__title">Spotlight</h2>
-        <a class="text-link" href="shop.html">View all</a>
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">For schools · Class 3 to 7</span>
+      <h1>Every chapter.<br><em>One shelf.</em></h1>
+      <p class="lead">SabakShelf puts your school's chapters, PDFs, video lessons, notes and quizzes in one place students can actually use — on any phone, without hunting through WhatsApp groups.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#demo">See it for your school</a>
+        <a class="btn light" href="#library">Browse the library</a>
       </div>
-      <p class="section__lede">Classic silhouettes and cutting-edge innovation to build your game from the ground up.</p>
-      <div class="product-grid" id="spotlightGrid"></div>
+      <div class="ticks"><span><b>✓</b> No app to install</span><span><b>✓</b> Teacher approved content</span><span><b>✓</b> Works on slow internet</span></div>
+    </div>
+
+    <div class="app" aria-label="SabakShelf preview">
+      <div class="app-top"><strong>SabakShelf</strong><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="app-body">
+        <div class="crumb">CLASS 5 · SCIENCE</div>
+        <h3>Chapters</h3>
+        <div class="chapter"><span class="num">1</span><div><b>Living things and their homes</b><small>12 min video · notes · 10 questions</small></div><div class="tags"><span class="tag v">Video</span><span class="tag">PDF</span><span class="tag q">Quiz</span></div></div>
+        <div class="chapter"><span class="num">2</span><div><b>Plants make their own food</b><small>9 min video · worksheet</small></div><div class="tags"><span class="tag v">Video</span><span class="tag">PDF</span></div></div>
+        <div class="chapter"><span class="num">3</span><div><b>Water, air and weather</b><small>14 min video · notes · quiz</small></div><div class="tags"><span class="tag v">Video</span><span class="tag q">Quiz</span></div></div>
+        <div class="progress"><i></i></div>
+        <p class="note"><strong>68% of Class 5</strong> finished this week's chapters</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Pick a class. The shelf is already arranged.</h2>
+        <p>Subjects follow your school's exact book list and edition, so chapter names match the books in students' bags.</p>
+      </div>
+      <div class="classes" id="classTabs"></div>
+      <div class="grid" id="subjectGrid"></div>
+      <p class="note" style="text-align:center;margin-top:18px">Sample structure shown. Your school's real subjects and chapters are set up during onboarding.</p>
     </div>
   </section>
 
-  <!-- Membership band -->
-  <section class="member-band">
-    <div class="container member-band__inner">
-      <div>
-        <h2 class="member-band__title">JOIN US. MOVE WITH US.</h2>
-        <p>Free shipping for members. Early access to drops. Training plans built by coaches.</p>
+  <section id="features" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head"><h2>Built for real school days</h2><p>Not another complicated portal. Teachers upload once, students find it in seconds.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">▶️</div><h3>A video for every chapter</h3><p>Short, clear lessons attached to the exact chapter, with a resume button when the bell rings mid-video.</p></article>
+        <article class="card"><div class="icon">📄</div><h3>PDFs your school controls</h3><p>Upload licensed book PDFs, notes and worksheets. You decide who can view, download or print.</p></article>
+        <article class="card"><div class="icon">✏️</div><h3>Quizzes that mark themselves</h3><p>Chapter quizzes with instant results, so teachers see who understood and who needs help.</p></article>
+        <article class="card"><div class="icon">👩‍🏫</div><h3>Teacher and student accounts</h3><p>Each school gets its own space. Students only see their class, teachers only manage their subjects.</p></article>
+        <article class="card"><div class="icon">📈</div><h3>Progress at a glance</h3><p>Who watched, who finished, who is falling behind — one simple screen for the class teacher.</p></article>
+        <article class="card"><div class="icon">📱</div><h3>Easy on any phone</h3><p>Big buttons, Urdu-friendly labels where they help, and pages that stay fast on mobile data.</p></article>
       </div>
-      <a class="btn btn--volt" href="cart.html">Become a Member</a>
+    </div>
+  </section>
+
+  <section id="how" class="dark">
+    <div class="wrap">
+      <div class="section-head"><h2>From book list to live library</h2><p>You don't need an IT person. We set up the shelf, your teachers just teach.</p></div>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Send your book list</h3><p>Classes, subjects, series and editions. A photo of the list is enough.</p></div>
+        <div class="step"><b>2</b><h3>We arrange the chapters</h3><p>Your shelf is built to match your books, chapter by chapter.</p></div>
+        <div class="step"><b>3</b><h3>Add PDFs and videos</h3><p>Upload your licensed files, or let us prepare original notes and lessons.</p></div>
+        <div class="step"><b>4</b><h3>Students start learning</h3><p>One link and a class code. No app store, no long sign-up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head"><h2>Simple pricing for schools</h2><p>Start with one class. Grow when teachers ask for more.</p></div>
+      <div class="grid">
+        <article class="card"><h3>Pilot</h3><div class="price">Rs 0 <small>/ first month</small></div><ul><li>1 class, 2 subjects</li><li>Chapter videos and notes</li><li>Up to 60 students</li><li>Setup done for you</li></ul><a class="btn light" href="#demo">Start the pilot</a></article>
+        <article class="card featured"><span class="badge">MOST SCHOOLS</span><h3>School</h3><div class="price">Rs 4,999 <small>/ month</small></div><ul><li>Class 3 to 7, all subjects</li><li>PDFs, videos, worksheets, quizzes</li><li>Teacher and student accounts</li><li>Progress reports</li></ul><a class="btn" href="#demo">Book a demo</a></article>
+        <article class="card"><h3>Campus</h3><div class="price">Custom</div><ul><li>Multiple campuses</li><li>Your school's name and colours</li><li>Custom video lessons</li><li>Priority support</li></ul><a class="btn light" href="#demo">Talk to us</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:820px">
+      <div class="section-head"><h2>Questions schools ask us</h2></div>
+      <details><summary>Do you provide Oxford book PDFs?</summary><p>No. SabakShelf is an independent platform and is not affiliated with Oxford University Press. Schools upload PDFs they are licensed to use, and we can prepare original notes, worksheets, quizzes and video lessons aligned to the syllabus topics.</p></details>
+      <details><summary>Our book list is different from other schools. Is that a problem?</summary><p>Not at all — that's the point. We build your shelf from your exact series and editions, so chapters match your students' books.</p></details>
+      <details><summary>Do students need to install an app?</summary><p>No. SabakShelf runs in the phone browser with a class code, and it's designed to stay usable on slow mobile internet.</p></details>
+      <details><summary>Who checks the lessons for mistakes?</summary><p>Your teachers approve content before students see it, especially in Maths and Science. Nothing goes live without a teacher's okay.</p></details>
+    </div>
+  </section>
+
+  <section id="demo" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>See your own chapters on the shelf.</h2>
+          <p>Tell us your school and classes. We'll prepare a small demo using your book list, free, before you decide anything.</p>
+        </div>
+        <form id="demoForm">
+          <label for="school">School name</label>
+          <input id="school" required placeholder="e.g. Bright Future School, Multan">
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" required inputmode="tel" placeholder="03xx xxxxxxx">
+          <label for="classes">Classes you want first</label>
+          <select id="classes"><option>Class 3 to 5</option><option>Class 6 to 7</option><option>Class 3 to 7</option><option>Just one pilot class</option></select>
+          <button class="btn" type="submit" style="width:100%">Request my free demo</button>
+          <p class="note" id="formNote">We reply on WhatsApp. No spam, no obligation.</p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-col">
-      <h2>Resources</h2>
-      <ul>
-        <li><a href="help.html">Find a Store</a></li>
-        <li><a href="help.html">Running Shoe Finder</a></li>
-        <li><a href="help.html">Product Advice</a></li>
-        <li><a href="help.html">Education Discounts</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Help</h2>
-      <ul>
-        <li><a href="help.html">Get Help</a></li>
-        <li><a href="help.html">Order Status</a></li>
-        <li><a href="help.html">Delivery</a></li>
-        <li><a href="help.html">Returns</a></li>
-        <li><a href="help.html">Contact Us</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Company</h2>
-      <ul>
-        <li><a href="help.html">About Velocity</a></li>
-        <li><a href="help.html">News</a></li>
-        <li><a href="help.html">Careers</a></li>
-        <li><a href="help.html">Sustainability</a></li>
-      </ul>
-    </div>
-    <div class="footer-col footer-col--meta">
-      <p class="footer-region">Malaysia</p>
-      <p>© 2026 Velocity Athletic, Inc. Demo project for learning — original design and content.</p>
-    </div>
+<footer>
+  <div class="wrap foot">
+    <span><strong>SabakShelf</strong> — every chapter, one shelf.</span>
+    <span>Independent learning platform. Not affiliated with Oxford University Press.</span>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const SUBJECTS = {
+  3:[["📖","English","Reading, grammar and stories",12],["🔢","Mathematics","Numbers, shapes and word problems",14],["🔬","Science","Living things, materials, Earth",10],["🌍","Social Studies","Family, community and maps",9],["💻","Computer","Parts of a computer, typing",8],["🕌","Islamiat","Seerat, duas and good manners",10]],
+  4:[["📖","English","Comprehension and writing",13],["🔢","Mathematics","Fractions, measurement, data",15],["🔬","Science","Plants, forces and energy",11],["🌍","Social Studies","Pakistan and the wider world",10],["💻","Computer","Files, paint and word processing",9],["🕌","Islamiat","Quranic teachings and seerat",10]],
+  5:[["📖","English","Literature, grammar, essays",14],["🔢","Mathematics","Decimals, area, angles",15],["🔬","Science","Habitats, water, simple machines",12],["🌍","Social Studies","History and geography skills",11],["💻","Computer","Internet safety and presentations",9],["🕌","Islamiat","Faith, worship and character",10]],
+  6:[["📖","English","Novel study and composition",14],["🔢","Mathematics","Algebra begins, ratio, geometry",16],["🔬","Science","Cells, matter, electricity",13],["🏛️","History","Ancient civilisations to the Indus",10],["🗺️","Geography","Maps, climate and resources",10],["💻","Computer","Spreadsheets and coding basics",10]],
+  7:[["📖","English","Poetry, prose and exam writing",14],["🔢","Mathematics","Equations, graphs, probability",16],["🔬","Science","Human body, reactions, light",14],["🏛️","History","Muslim rule and the subcontinent",11],["🗺️","Geography","Rivers, cities and environment",10],["💻","Computer","Databases and web basics",10]]
+};
+const tabs=document.getElementById('classTabs'), grid=document.getElementById('subjectGrid');
+function render(cls){
+  document.querySelectorAll('.class-btn').forEach(b=>b.classList.toggle('active',+b.dataset.cls===cls));
+  grid.innerHTML=SUBJECTS[cls].map(s=>`
+    <article class="card">
+      <div class="icon">${s[0]}</div>
+      <h3>${s[1]}</h3><p>${s[2]}</p>
+      <p class="meta">${s[3]} chapters · video + notes + quiz</p>
+    </article>`).join('');
+}
+[3,4,5,6,7].forEach(c=>{
+  const b=document.createElement('button');
+  b.className='class-btn'; b.dataset.cls=c; b.textContent='Class '+c;
+  b.onclick=()=>render(c); tabs.appendChild(b);
+});
+render(5);
 
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+document.getElementById('demoForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const school=document.getElementById('school').value.trim();
+  document.getElementById('formNote').textContent =
+    'Shukriya! ' + school + ' ke liye demo request note ho gayi hai. Hum WhatsApp par rabta karenge.';
+  e.target.querySelector('button').textContent='Request sent ✓';
+});
+</script>
 </body>
 </html>
