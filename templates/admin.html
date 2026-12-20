@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block doctitle %}Admin — SabakShelf{% endblock %}
+{% block pagetitle %}Super admin panel{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="kpi"><b>{{ school_rows|length }}</b><span>schools</span></div>
+  <div class="kpi"><b>{{ users|length }}</b><span>user accounts</span></div>
+  <div class="kpi"><b>{{ attempts|length }}</b><span>recent attempts</span></div>
+  <div class="kpi"><b>{{ school_rows | sum(attribute='chapters') }}</b><span>chapters on all shelves</span></div>
+</div>
+
+<div class="panel"><h3>Schools</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Name</th><th>Users</th><th>Chapters</th><th></th></tr></thead>
+    <tbody>
+      {% for r in school_rows %}
+      <tr><td>{{ r.s.name }}</td><td>{{ r.users }}</td><td>{{ r.chapters }}</td>
+      <td><form method="post" action="{{ url_for('admin_school_delete', sid=r.s.id) }}" onsubmit="return confirm('Delete this school and all its data?')"><button class="btn light" style="padding:6px 14px;font-size:13px" type="submit">Delete</button></form></td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  <form method="post" action="{{ url_for('admin_school_add') }}" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;background:none;padding:0">
+    <input name="name" required placeholder="New school name" style="max-width:280px;margin-bottom:0">
+    <button class="btn" type="submit">Add school</button>
+  </form>
+</div>
+
+<div class="panel"><h3>Users</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Class</th><th></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td><span class="pill{{ ' warn' if u.role == 'teacher' else '' }}">{{ u.role }}</span></td>
+      <td>{{ u.class_level or '—' }}</td>
+      <td>{% if u.role != 'superadmin' %}<form method="post" action="{{ url_for('admin_user_delete', uid=u.id) }}" onsubmit="return confirm('Delete this user?')"><button class="btn light" style="padding:6px 14px;font-size:13px" type="submit">Delete</button></form>{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  <form method="post" action="{{ url_for('admin_user_add') }}" style="margin-top:14px;background:none;padding:0">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input name="name" required placeholder="Full name" style="max-width:220px;margin-bottom:0">
+      <input name="email" type="email" required placeholder="Email" style="max-width:240px;margin-bottom:0">
+      <input name="password" type="password" required minlength="6" placeholder="Password (6+ chars)" style="max-width:200px;margin-bottom:0">
+      <select name="role" style="max-width:140px;margin-bottom:0"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+      <select name="school_id" style="max-width:180px;margin-bottom:0">
+        {% for r in school_rows %}<option value="{{ r.s.id }}">{{ r.s.name }}</option>{% endfor %}
+      </select>
+      <select name="class_level" style="max-width:120px;margin-bottom:0">
+        {% for c in [3,4,5,6,7] %}<option value="{{ c }}">Class {{ c }}</option>{% endfor %}
+      </select>
+      <button class="btn" type="submit">Add user</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel"><h3>Recent quiz attempts (all schools)</h3>
+  {% if attempts %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Student</th><th>Chapter</th><th>Score</th><th>When</th></tr></thead>
+    <tbody>
+      {% for a, u, ch in attempts %}
+      <tr><td>{{ u.name }}</td><td>{{ ch.title }}</td><td>{{ a.score }}/{{ a.total }}</td><td>{{ a.taken_at.strftime('%d %b %Y %H:%M') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="empty">No quiz attempts yet.</p>{% endif %}
+</div>
+{% endblock %}

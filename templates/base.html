@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block doctitle %}SabakShelf{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+{% if current_user %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="{{ url_for('dashboard') }}"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></svg></span>Sabak<span>Shelf</span></a>
+    <nav class="side-nav" aria-label="Main navigation">
+      {% if current_user.role == 'superadmin' %}
+        <a class="side-link active" href="{{ url_for('admin') }}">Admin panel</a>
+        <a class="side-link" href="{{ url_for('logout') }}">Back to site</a>
+      {% else %}
+        <a class="side-link{% if request.endpoint == 'dashboard' %} active{% endif %}" href="{{ url_for('dashboard') }}">Overview</a>
+        <a class="side-link{% if request.endpoint == 'library' %} active{% endif %}" href="{{ url_for('library') }}">Library</a>
+      {% endif %}
+    </nav>
+    <a class="btn light side-logout" href="{{ url_for('logout') }}">Log out</a>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <button class="menu-btn" type="button" aria-label="Open menu" onclick="var s=document.getElementById('sidebar');s.classList.toggle('open');this.setAttribute('aria-expanded',s.classList.contains('open'))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <h2 class="page-title">{% block pagetitle %}{% endblock %}</h2>
+      <div class="user-chip"><span>{{ current_user.name }}<br><small style="color:var(--muted);font-weight:600">{{ current_user.role|capitalize }}</small></span><span class="avatar" aria-hidden="true">{{ current_user.name[0]|upper }}</span></div>
+    </header>
+    <main class="content">
+      {% with msgs = get_flashed_messages(with_categories=true) %}
+        {% for cat, m in msgs %}<p class="note" style="color:{{ '#115e59' if cat=='ok' else '#991b1b' }};font-weight:700">{{ m }}</p>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+<div class="login"><div class="login-card">
+  <a class="logo" href="{{ url_for('home') }}"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 9h16M4 15h16"/></svg></span>Sabak<span>Shelf</span></a>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<p class="note" style="color:#991b1b;font-weight:700">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  {% block auth %}{% endblock %}
+</div></div>
+{% endif %}
+</body>
+</html>

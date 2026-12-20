@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block doctitle %}Overview — SabakShelf{% endblock %}
+{% block pagetitle %}Overview{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="kpi"><b>{{ attempts|length }}</b><span>quizzes attempted</span></div>
+  <div class="kpi"><b>{{ avg }}%</b><span>average score</span></div>
+  <div class="kpi"><b>{{ best }}%</b><span>best score</span></div>
+  <div class="kpi"><b>{{ students|length }}</b><span>{{ 'students in your class' if current_user.role == 'teacher' else 'classmates' }}</span></div>
+</div>
+<div class="panel"><h3>My recent quiz results</h3>
+  {% if attempts %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Chapter</th><th>Score</th><th>Result</th></tr></thead>
+    <tbody>
+      {% for a in attempts %}
+      <tr><td>{{ a.chapter }}</td><td>{{ a.score }}/{{ a.total }}</td>
+      <td><span class="pill{{ ' warn' if a.pct < 80 and a.pct >= 60 else ' late' if a.pct < 60 else '' }}">{{ 'On track' if a.pct >= 80 else 'Keep going' if a.pct >= 60 else 'Needs revision' }}</span></td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="empty">No quizzes taken yet. Open the Library and pick a chapter with a quiz.</p>{% endif %}
+</div>
+<div class="panel"><h3>{{ 'Class ' + current_user.class_level|string + ' students' if current_user.role == 'teacher' else 'My classmates' }}</h3>
+  {% if students %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Name</th><th>Quizzes</th><th>Average</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr><td>{{ s.name }}</td><td>{{ s.quizzes }}</td><td>{{ s.pct }}%</td>
+      <td><span class="pill{{ ' warn' if s.pct < 80 and s.pct >= 60 else ' late' if s.pct < 60 else '' }}">{{ 'On track' if s.pct >= 80 else 'Keep going' if s.pct >= 60 else 'Needs help' }}</span></td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="empty">No student accounts in this class yet. The super admin can add them.</p>{% endif %}
+</div>
+{% endblock %}

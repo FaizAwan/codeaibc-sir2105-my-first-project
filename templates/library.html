@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block doctitle %}Library — SabakShelf{% endblock %}
+{% block pagetitle %}Library{% endblock %}
+{% block content %}
+<div class="classes" style="justify-content:flex-start;margin-bottom:20px">
+  {% for c in [3,4,5,6,7] %}
+  <a class="class-btn{% if c == cls %} active{% endif %}" href="{{ url_for('library', cls=c) }}">Class {{ c }}</a>
+  {% endfor %}
+</div>
+{% if subject %}
+<div class="panel">
+  <a class="back-link" href="{{ url_for('library', cls=cls) }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to subjects</a>
+  <h3>{{ subject.name }}, Class {{ cls }}</h3>
+  {% if chapters %}
+  <div class="row-list">
+    {% for c in chapters %}
+    <div class="chapter"><span class="num">{{ loop.index }}</span>
+      <div><b>{{ c.title }}</b><small>{{ c.video_min }} min video{% if c.has_pdf %}, notes and PDF{% endif %}</small></div>
+      <div class="tags">
+        {% if c.has_video %}<span class="tag v">Video</span>{% endif %}
+        {% if c.has_pdf %}<span class="tag">PDF</span>{% endif %}
+        {% if c.has_quiz %}<span class="tag q">Quiz</span>{% endif %}
+      </div>
+      {% if c.has_quiz %}<a class="btn" style="padding:8px 16px;font-size:13px" href="{{ url_for('quiz', cid=c.id) }}">Take quiz</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">Chapters for this subject are set up during onboarding.</p>{% endif %}
+</div>
+{% else %}
+<div class="panel"><h3>Class {{ cls }} subjects</h3>
+  {% if subjects %}
+  <div class="row-list">
+    {% for s in subjects %}
+    <a class="subject-btn" href="{{ url_for('library', cls=cls, subj=s.name) }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span><b>{{ s.name }}</b><small>{{ s.chapters_count }} chapters, video + notes + quiz</small></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">No subjects for this class yet.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

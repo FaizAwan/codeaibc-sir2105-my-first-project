@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block doctitle %}Log in — SabakShelf{% endblock %}
+{% block auth %}
+<h1 class="login-title">Log in to SabakShelf</h1>
+<p class="login-sub">Super admin, teachers and students use the same door.</p>
+<form method="post" action="{{ url_for('login') }}">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@school.com">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" required autocomplete="current-password">
+  <button class="btn" type="submit" style="width:100%">Log in</button>
+  <p class="note">Demo logins: admin@sabakshelf.com / admin123 (super admin), teacher@demo.school / demo123, student@demo.school / demo123.</p>
+</form>
+{% endblock %}
